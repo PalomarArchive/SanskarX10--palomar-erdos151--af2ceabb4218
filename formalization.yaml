@@ -1,0 +1,152 @@
+version: v0.4
+
+project:
+  name: Partial progress on the K4-free case of Erdős Problem 151
+  description: >-
+    Assuming every triangle-free graph on 28 vertices has an independent set
+    of size 8, we prove that the clique transversal number of a K4-free graph
+    on n vertices is at most n minus H(n) whenever H(n) is at most 12 and
+    n differs from 53. Here H(n) is the largest independent-set size guaranteed
+    in every triangle-free graph on n vertices. The proof combines
+    neighborhood and degeneracy reductions with overlap estimates for
+    deleting two, three, or four anchors.
+  authors: [SanskarX10]
+  responsible_maintainers: [SanskarX10]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C35, 05C55, 05D10]
+
+sources:
+  - title: Erdős Problem 151
+    type: web post
+    id: https://www.erdosproblems.com/151
+    relationship: background
+    contributors:
+      - name: Paul Erdős
+        role: problem proposer
+      - name: Thomas F. Bloom
+        role: catalogue editor
+  - title: Problems and results in combinatorial analysis and graph theory
+    authors: [Paul Erdős]
+    type: article
+    id: https://combinatorica.hu/~p_erdos/1988-27.pdf
+    location: Discrete Mathematics 72 (1988), 81–92
+    relationship: background
+  - title: Formal Conjectures, Erdős Problem 151
+    authors: [The Formal Conjectures Authors]
+    type: formalization
+    id: https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/151.lean
+    relationship: adapts
+    license: Apache-2.0
+    note: Reuses the definitions and restricts the K4-free statement to a proved range.
+  - title: Three-anchor reduction for Erdős Problem 151
+    type: formalization
+    id: https://github.com/lefttosolve2/open-math-agents/pull/10252
+    relationship: adapts
+    contributors:
+      - name: SanskarX10
+        role: proof contributor and pull request author
+  - title: Four-anchor reduction for Erdős Problem 151
+    type: formalization
+    id: https://github.com/lefttosolve2/open-math-agents/pull/19010
+    relationship: adapts
+    contributors:
+      - name: SanskarX10
+        role: proof contributor and pull request author
+  - title: The value of the Ramsey number R(3,8)
+    authors: [Brendan D. McKay, Zhang Ke Min]
+    type: article
+    id: https://doi.org/10.1002/jgt.3190160111
+    relationship: background
+    note: Supplies the published result whose upper-bound direction is an explicit premise.
+  - title: Small minimal (3,3)-Ramsey graphs
+    authors: [Aleksandar Bikov]
+    type: preprint
+    id: https://arxiv.org/abs/1604.03716
+    relationship: background
+    note: Background for the seven-vertex link-extension step.
+
+related_formalizations:
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/4497
+    relationship: adapts
+    note: >-
+      SanskarX10’s proof that the degeneracy threshold can be raised to seven.
+      The merged pull request identifies Ply and Gemini 4 neon.
+  - id: https://lefttosolve.com/p/Erdos151.erdos_151.variants.cliqueFree_four
+    relationship: other
+    note: >-
+      Mathematical background for the large-neighborhood case from the R1
+      reduction credited to dk8827. This submission proves the case directly.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/6248
+    relationship: adapts
+    note: Two-anchor overlap reduction through H(n) = 10.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/6595
+    relationship: adapts
+    note: Ramsey lower-bound certificates on 35 and 39 vertices.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/10957
+    relationship: adapts
+    note: Ramsey lower-bound certificate on 46 vertices.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/28596
+    relationship: other
+    note: Related discharge of the Bikov and Seymour premise of the four-anchor reduction.
+
+status:
+  scope: >-
+    The theorem covers K4-free graphs with H(n) at most 12 and n different
+    from 53, conditional on 8 ≤ H(28). The proof includes the auxiliary link
+    extension and triangle-count bounds and verifies finite certificates for
+    the Ramsey lower bounds it uses. The order-53 case and the range H(n) ≥ 13
+    are outside the theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      framework: ply-math
+      models: [gpt-6.2-sol, gpt-6-luna]
+      tool_setup: Lean proof development, lemma discharge and certificate generation.
+    - method: agent
+      framework: ply-math
+      models: [Gemini 4 neon]
+      tool_setup: Seven-degeneracy reduction recorded in merged PR 4497.
+    - method: agent
+      models: [Gemini]
+      tool_setup: >-
+        The source workspace also credits Gemini with reduction design, proof
+        architecture and Lean lemma completion. Its disclosure does not map
+        those broader contributions to exact model IDs or declarations.
+    - method: agent
+      framework: Codex
+      tool_setup: >-
+        Scoped the upstream reduction chain to the submitted theorem, proved the
+        large-neighborhood step directly, assembled the single Lean proof,
+        prepared the Palomar files and ran a local kernel audit.
+  notes: >-
+    SanskarX10 selected the problem, steered the research, curated witnesses and
+    assembled the source workspace. The four-anchor pull request records
+    the Ply agent and both model IDs.
+
+fidelity:
+  divergences: >-
+    The original question asks about all graphs. The submitted theorem adds
+    K4-freeness, H(n) ≤ 12, n ≠ 53 and the explicit premise 8 ≤ H(28).
+    The clique transversal and H(n) definitions follow Formal Conjectures.
+
+review:
+  status: unchecked
+  notes: >-
+    The combined proof and the Challenge were checked with Lean 4.33.1.
+    No independent mathematical review is documented in the source workspace.
+
+alignment:
+  namespace: Erdos151
+  statements:
+    - source: Erdős Problem 151, K4-free variant
+      lean: Erdos151.cliqueTransversal_partial
+      module: Solution
+      status: partial
+      note: Conditional on the classical Ramsey upper bound, with the scope stated above.
