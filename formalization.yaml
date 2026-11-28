@@ -7,9 +7,11 @@ project:
     of size 8, we prove that the clique transversal number of a K4-free graph
     on n vertices is at most n minus H(n) whenever H(n) is at most 12 and
     n differs from 53. Here H(n) is the largest independent-set size guaranteed
-    in every triangle-free graph on n vertices. The proof combines
-    neighborhood and degeneracy reductions with overlap estimates for
-    deleting two, three, or four anchors.
+    in every triangle-free graph on n vertices. The proof builds on
+    neighborhood, degeneracy, and two-anchor reductions. Its main
+    contributions are a three-anchor induced-path argument for H(n)=11
+    and a four-anchor argument using a star or an induced square for
+    H(n)=12 and n≥54.
   authors: [SanskarX10]
   responsible_maintainers: [SanskarX10]
   license: Apache-2.0
